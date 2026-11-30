@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Books with price > 50 and 1 <= quantity < 5{% endblock title %}
+
+{% block content %}
+    <h1>Books with price > 50 and 1 <= quantity < 5</h1>
+    <table border="1">
+        <tr><th>Publisher</th><th>Number of books</th></tr>
+        {% for p in publishers %}
+            <tr><td>{{ p.name }}</td><td>{{ p.num_books }}</td></tr>
+        {% endfor %}
+    </table>
+{% endblock content %}

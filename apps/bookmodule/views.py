@@ -1,8 +1,10 @@
 from django.shortcuts import render
 
-from django.db.models import Q, Count, Sum, Avg, Max, Min
+from django.db.models import Q, Count, Sum, Avg, Max, Min, F
 
 from .models import Book, Address
+from apps.usermodule.models import Publisher
+from apps.usermodule.models import Book as Book9
 
 
 def index(request):
@@ -105,3 +107,36 @@ def lab8_task5(request):
 def lab8_task7(request):
     cities = Address.objects.annotate(num_students = Count('student'))
     return render(request, 'bookmodule/lab8_task7.html', {'cities':cities})
+
+
+def lab9_task1(request):
+    total = Book9.objects.aggregate(total = Sum('quantity'))['total']
+    mybooks = Book9.objects.annotate(percentage = F('quantity') * 100.0 / total)
+    return render(request, 'bookmodule/lab9_task1.html', {'books':mybooks, 'total':total})
+
+
+def lab9_task2(request):
+    publishers = Publisher.objects.annotate(total_stock = Sum('book__quantity'))
+    return render(request, 'bookmodule/lab9_task2.html', {'publishers':publishers})
+
+
+def lab9_task3(request):
+    publishers = Publisher.objects.annotate(oldest_book = Min('book__pubdate'))
+    for p in publishers:
+        p.oldest = p.book_set.order_by('pubdate').first()
+    return render(request, 'bookmodule/lab9_task3.html', {'publishers':publishers})
+
+
+def lab9_task4(request):
+    publishers = Publisher.objects.annotate(avg_price = Avg('book__price'), min_price = Min('book__price'), max_price = Max('book__price'))
+    return render(request, 'bookmodule/lab9_task4.html', {'publishers':publishers})
+
+
+def lab9_task5(request):
+    publishers = Publisher.objects.annotate(high_rated = Count('book', filter = Q(book__rating__gte = 4)))
+    return render(request, 'bookmodule/lab9_task5.html', {'publishers':publishers})
+
+
+def lab9_task6(request):
+    publishers = Publisher.objects.annotate(num_books = Count('book', filter = Q(book__price__gt = 50) & Q(book__quantity__lt = 5) & Q(book__quantity__gte = 1)))
+    return render(request, 'bookmodule/lab9_task6.html', {'publishers':publishers})
