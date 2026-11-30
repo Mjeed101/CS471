@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Books with no edition higher than 3 and not contain "qu"{% endblock title %}
+
+{% block content %}
+    <h1>Books with no edition higher than 3 and not contain "qu"</h1>
+
+    {% for book in books %}
+        <h4>ID: {{ book.id }}, Title: {{ book.title }}</h4>
+        <p>Author: {{ book.author }} | Price: {{ book.price }} | Edition: {{ book.edition }}</p>
+        <hr>
+    {% empty %}
+        <p>No books found.</p>
+    {% endfor %}
+{% endblock content %}

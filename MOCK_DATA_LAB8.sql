@@ -1,0 +1,17 @@
+insert into bookmodule_book (title, author, price, edition) values ('Quantum Computing Basics', 'Peter Shor', 145.0, 5);
+insert into bookmodule_book (title, author, price, edition) values ('SQL Queries Made Easy', 'John Viescas', 59.99, 4);
+insert into bookmodule_book (title, author, price, edition) values ('Web Design Techniques', 'Laura Quinn', 72.5, 6);
+insert into bookmodule_book (title, author, price, edition) values ('The Art of Unique Code', 'Jacques Martin', 95.0, 2);
+insert into bookmodule_book (title, author, price, edition) values ('Mobile App Development', 'Tariq Hassan', 80.0, 1);
+insert into bookmodule_address (city) values ('Riyadh');
+insert into bookmodule_address (city) values ('Jeddah');
+insert into bookmodule_address (city) values ('Dammam');
+insert into bookmodule_address (city) values ('Madinah');
+insert into bookmodule_student (name, age, address_id) values ('Ahmed Ali', 20, 1);
+insert into bookmodule_student (name, age, address_id) values ('Sara Mohammed', 21, 1);
+insert into bookmodule_student (name, age, address_id) values ('Khalid Saad', 22, 1);
+insert into bookmodule_student (name, age, address_id) values ('Noura Fahad', 19, 2);
+insert into bookmodule_student (name, age, address_id) values ('Omar Hassan', 23, 2);
+insert into bookmodule_student (name, age, address_id) values ('Reem Abdullah', 20, 3);
+insert into bookmodule_student (name, age, address_id) values ('Faisal Nasser', 24, 4);
+insert into bookmodule_student (name, age, address_id) values ('Lama Turki', 21, 4);

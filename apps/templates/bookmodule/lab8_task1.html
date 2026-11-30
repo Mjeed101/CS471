@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Books with price less than or equal 80{% endblock title %}
+
+{% block content %}
+    <h1>Books with price less than or equal 80</h1>
+
+    {% for book in books %}
+        <h4>ID: {{ book.id }}, Title: {{ book.title }}</h4>
+        <p>Author: {{ book.author }} | Price: {{ book.price }} | Edition: {{ book.edition }}</p>
+        <hr>
+    {% empty %}
+        <p>No books found.</p>
+    {% endfor %}
+{% endblock content %}
