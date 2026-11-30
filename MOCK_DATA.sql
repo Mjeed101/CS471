@@ -1,0 +1,10 @@
+insert into bookmodule_book (title, author, price, edition) values ('Data Structures and Algorithms', 'Michael Goodrich', 135.5, 3);
+insert into bookmodule_book (title, author, price, edition) values ('Operating Systems Concepts', 'Abraham Silberschatz', 142.0, 9);
+insert into bookmodule_book (title, author, price, edition) values ('HTML and CSS Design', 'Jon Duckett', 65.99, 1);
+insert into bookmodule_book (title, author, price, edition) values ('Computer Networking', 'James Kurose', 118.25, 7);
+insert into bookmodule_book (title, author, price, edition) values ('Databases and SQL for Beginners', 'Mark Lee', 49.0, 2);
+insert into bookmodule_book (title, author, price, edition) values ('Artificial Intelligence and Logic', 'Stuart Russell', 160.0, 4);
+insert into bookmodule_book (title, author, price, edition) values ('JavaScript: The Good Parts', 'Douglas Crockford', 39.95, 1);
+insert into bookmodule_book (title, author, price, edition) values ('Linux Command Line and Shell', 'Richard Blum', 88.4, 3);
+insert into bookmodule_book (title, author, price, edition) values ('Software Engineering', 'Ian Sommerville', 125.0, 10);
+insert into bookmodule_book (title, author, price, edition) values ('Probability and Statistics', 'Morris DeGroot', 101.0, 4);
